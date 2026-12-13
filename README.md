@@ -1,12 +1,24 @@
 # Yash Fand
 
-**Industrial & Logistics Engineer · Material Flow · Manufacturing Analytics**
+*Industrial & Logistics Engineer*
 
-I plan how parts move from the warehouse to the assembly line. I build tools that help teams spot missing deliveries before launch, pick the right kit for each build and fit more material into limited rack space.
+I plan how parts move from the warehouse to the assembly line. I build tools that help teams spot gaps in delivery plans, pick the right components and make better use of rack space.
 
-[Material flow](#material-flow) · [Kitting](#kitting) · [Warehouse design](#warehouse-design) · [Engineering changes](#engineering-changes) · [Reporting](#reporting) · [Research](#research)
+## Selected work
 
-## Material flow
+| Project | What it helps a planner decide |
+| :--- | :--- |
+| **PFEP Analyzer** | Which parts still need a delivery method at a particular station? |
+| **Kitting Sign Sheet Control Center** | Which components and quantities belong on the cart for this build? |
+| **Tote Capacity Optimizer** | Does available space or allowable weight limit the quantity? |
+| **Rack Space Optimizer** | Which combination of tote lanes fits the shelf with the least unused width? |
+
+**Engineering tools** &nbsp; Python · SQL · Power BI · Excel VBA · SAP EWM
+
+## Project notes
+
+<details>
+<summary><strong>Material flow and readiness</strong></summary>
 
 ### Plan for Every Part (PFEP) Analyzer
 
@@ -34,7 +46,10 @@ I built a Power BI view that lets planners compare setup coverage across product
 
 **Tools** · Power BI, Power Query, DAX
 
-## Kitting
+</details>
+
+<details>
+<summary><strong>Kitting and product options</strong></summary>
 
 ### Kitting Sign Sheet Control Center
 
@@ -57,7 +72,10 @@ I developed a tool to identify candidate replacements when engineering options c
 
 I built a companion workflow that takes reviewed replacements and prepares new exception rows. It skips duplicates and separates proposed additions so a planner can check them before adoption.
 
-## Warehouse design
+</details>
+
+<details>
+<summary><strong>Warehouse design</strong></summary>
 
 | Project | Engineering decision |
 | --- | --- |
@@ -65,24 +83,35 @@ I built a companion workflow that takes reviewed replacements and prepares new e
 | **Rack Space Optimizer** | Compare combinations of tote lanes within a fixed shelf width while accounting for clearance and lane count. Runs offline in a browser. |
 | **Warehouse Layout Improvement** | Review storage assignments and consolidate racks to free floor space while maintaining material access. |
 
-## Engineering changes
+</details>
+
+<details>
+<summary><strong>Bill of materials and engineering changes</strong></summary>
 
 | Project | What it helps an engineer do |
 | --- | --- |
 | **Forward & Reverse BOM Explorer** · Excel VBA | Expand an assembly into components or trace a component back to its parent assemblies for a selected date. |
 | **BOM Quantity Analyzer** · Python | Review component quantities across engineering variations and investigate differences between configurations. |
 
-## Reporting
+</details>
+
+<details>
+<summary><strong>Daily logistics reporting</strong></summary>
 
 ### Daily Logistics KPI Dashboard
 
 I built a Python desktop dashboard that runs six daily reports individually or together. The team can monitor progress, review recent runs and export a combined PDF for daily management meetings.
 
-## Research
+</details>
+
+<details>
+<summary><strong>Research and regression analysis</strong></summary>
 
 **NBA scoring analysis** · I explored how to estimate NBA points using multiple linear regression.
 
 **Building energy modeling** · As a graduate research assistant, I worked with BEopt and EnergyPlus to study building energy performance.
+
+</details>
 
 ---
 
