@@ -1,118 +1,74 @@
-# Yash Fand
+![Yash Fand — Industrial and Logistics Engineer | Storage → Kitting → Assembly](https://raw.githubusercontent.com/yashfand/yashfand/main/assets/material-flow.svg)
 
-*Industrial & Logistics Engineer*
+I design material flow for manufacturing and build the software that supports it. My work connects engineering bills of materials, production routings and warehouse records to the decisions made on the floor — where to deliver a part, how many to pick and how to fit it at the line.
 
-I plan how parts move from the warehouse to the assembly line. I build tools that help teams spot gaps in delivery plans, pick the right components and make better use of rack space.
+[Material planning](#material-planning)　·　[Kitting automation](#kitting-automation)　·　[Warehouse design](#warehouse-design)　·　[Engineering tools](#engineering-tools)　·　[Research](#research)
 
-## Selected work
+## Material planning
 
-| Project | What it helps a planner decide |
+### 01　PFEP Analyzer & Readiness Dashboard
+
+`Python`  `SQLite`  `Microsoft Access`  `JD Edwards`  `SAP EWM`  `Power BI`  `DAX`
+
+A part can have a warehouse location and still be missing a delivery plan at one of the stations that uses it. I built my **Plan for Every Part** workflow around the part–station pair so that a valid setup at one station cannot hide a gap elsewhere.
+
+| Stage | What I built |
 | :--- | :--- |
-| **PFEP Analyzer** | Which parts still need a delivery method at a particular station? |
-| **Kitting Sign Sheet Control Center** | Which components and quantities belong on the cart for this build? |
-| **Tote Capacity Optimizer** | Does available space or allowable weight limit the quantity? |
-| **Rack Space Optimizer** | Which combination of tote lanes fits the shelf with the least unused width? |
+| **Trace demand** | Connect components in the bill of materials to manufacturing routings to identify where each part is consumed. |
+| **Reconcile setup** | Compare each required part–station pair with the delivery methods and storage locations in warehouse records. |
+| **Investigate gaps** | Use Power Query and DAX to compare coverage across production areas, drill into individual parts and isolate records missing a station assignment. |
 
-**Engineering tools** &nbsp; Python · SQL · Power BI · Excel VBA · SAP EWM
+> **Example**　Part A17 has Kanban delivery at Assembly and no setup at Finishing. A part-number lookup finds a match. The station-level check shows **1 of 2 locations configured** and directs the planner to Finishing.
 
-## Project notes
+## Kitting automation
 
-<details>
-<summary><strong>Material flow and readiness</strong></summary>
+### 02　Kitting Sign Sheet Control Center
 
-### Plan for Every Part (PFEP) Analyzer
+`Python`  `SQLite`  `Proplanner`  `Excel`  `ReportLab`
 
-I built a Python workflow that connects bills of materials, manufacturing routings and warehouse records. It identifies where each component is needed and compares that demand with the delivery methods and storage locations on record.
+I built a desktop application that converts product configurations and kit assignments into **illustrated picking sheets**. The challenge is that different options can change the quantity of a single component, while different builds can also require exactly the same cart.
 
-**Tools** · Python, SQLite, Microsoft Access, SAP EWM, JD Edwards
+**Configuration processing** → Match product options to kit assignments, apply quantity exceptions and flag unexpected zero quantities for review.
 
-<details>
-<summary>Why I check each part at each station</summary>
+**Cart consolidation** → Compare the resulting kit contents and group configurations that share the same parts and quantities.
 
-In this fictional example, one component goes to two stations. A lookup by part number alone would make the component look ready.
+**Document generation** → Generate illustrated PDFs with the applicable quantities and highlight overrides so the picker can identify what changed.
 
-| Part | Station | Delivery method | Review |
-| --- | --- | --- | --- |
-| A17 | Assembly | Kanban | Configured |
-| A17 | Finishing | — | Needs setup |
+#### Maintaining the rules as products change
 
-The planner can follow up on Finishing without disturbing the existing Assembly setup.
+| Companion tool | Engineering logic |
+| :--- | :--- |
+| **Product Option Transition Tracker** | Compare descriptions and effective dates within the same product branch. Separate uncertain replacement candidates for review. |
+| **Kitting Exception Updater** | Carry reviewed replacements into proposed exception rows, skip duplicates and keep additions separate for validation. |
 
-</details>
+## Warehouse design
 
-### PFEP Readiness Dashboard
+### 03　Container capacity & rack space
 
-I built a Power BI view that lets planners compare setup coverage across production areas and drill into individual parts. It separates parts with missing station assignments so planners can investigate those records independently.
+`JavaScript`  `HTML`  `Offline browser applications`
 
-**Tools** · Power BI, Power Query, DAX
+**Tote Capacity Optimizer**　I compare part orientations across container sizes and calculate which constraint limits the load. For example, if the geometry allows 24 pieces but the weight limit allows 18, the working capacity is **18 pieces per tote**.
 
-</details>
+**Rack Space Optimizer**　I built a search that compares combinations of tote lanes within a fixed shelf width. It accounts for clearance and lane count so a planner can compare feasible arrangements by unused width.
 
-<details>
-<summary><strong>Kitting and product options</strong></summary>
+**Warehouse Layout Improvement**　I reviewed storage assignments and consolidated racks to free floor space while maintaining access to materials.
 
-### Kitting Sign Sheet Control Center
+## Engineering tools
 
-I built a desktop application that turns product options and kit assignments into illustrated picking sheets. It checks quantity exceptions, flags unexpected zero quantities and groups configurations that need identical kit contents.
+### 04　BOM analysis & daily operations
 
-**Tools** · Python, SQLite, ReportLab, Excel, Proplanner
+| Application | Implementation |
+| :--- | :--- |
+| **Forward & Reverse BOM Explorer** · VBA | Select an effective date, expand an assembly into components or trace a component back through its parent assemblies. |
+| **BOM Quantity Analyzer** · Python | Compare component quantities across engineering variations to locate configuration-specific differences. |
+| **Daily Logistics KPI Dashboard** · Python | Launch six reports individually or in a batch, monitor progress, review run history and export a combined PDF for daily management meetings. |
 
-<details>
-<summary>How a configuration changes the picking sheet</summary>
+## Research
 
-Imagine a standard kit needs two clips and a heavy-duty option needs four. A picker needs one clear quantity for the build in front of them. The application resolves the applicable quantity before generating the sheet and highlights overrides for review.
+**Building energy modeling**　As a graduate research assistant, I used BEopt and EnergyPlus to study building energy performance.
 
-</details>
-
-### Product Option Transition Tracker
-
-I developed a tool to identify candidate replacements when engineering options change. It compares descriptions and effective dates within the same product branch, then separates uncertain matches for review.
-
-### Kitting Exception Updater
-
-I built a companion workflow that takes reviewed replacements and prepares new exception rows. It skips duplicates and separates proposed additions so a planner can check them before adoption.
-
-</details>
-
-<details>
-<summary><strong>Warehouse design</strong></summary>
-
-| Project | Engineering decision |
-| --- | --- |
-| **Tote Capacity Optimizer** | Compare part orientations and container sizes, then check whether dimensions or allowable weight limit the quantity. Built with HTML and JavaScript. |
-| **Rack Space Optimizer** | Compare combinations of tote lanes within a fixed shelf width while accounting for clearance and lane count. Runs offline in a browser. |
-| **Warehouse Layout Improvement** | Review storage assignments and consolidate racks to free floor space while maintaining material access. |
-
-</details>
-
-<details>
-<summary><strong>Bill of materials and engineering changes</strong></summary>
-
-| Project | What it helps an engineer do |
-| --- | --- |
-| **Forward & Reverse BOM Explorer** · Excel VBA | Expand an assembly into components or trace a component back to its parent assemblies for a selected date. |
-| **BOM Quantity Analyzer** · Python | Review component quantities across engineering variations and investigate differences between configurations. |
-
-</details>
-
-<details>
-<summary><strong>Daily logistics reporting</strong></summary>
-
-### Daily Logistics KPI Dashboard
-
-I built a Python desktop dashboard that runs six daily reports individually or together. The team can monitor progress, review recent runs and export a combined PDF for daily management meetings.
-
-</details>
-
-<details>
-<summary><strong>Research and regression analysis</strong></summary>
-
-**NBA scoring analysis** · I explored how to estimate NBA points using multiple linear regression.
-
-**Building energy modeling** · As a graduate research assistant, I worked with BEopt and EnergyPlus to study building energy performance.
-
-</details>
+**NBA scoring analysis**　I used multiple linear regression to explore how game performance measures relate to points scored.
 
 ---
 
-*This portfolio describes my engineering work at a high level. Examples are fictional. Workplace source code, production records and internal documents are excluded.*
+*Examples use fictional data. Workplace source code, internal documents and production records remain private.*
