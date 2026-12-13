@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="244" viewBox="0 0 1080 244" role="img" aria-label="Yash Fand, Industrial and Logistics Engineer. Material flow from storage through kitting to assembly.">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#28404d" stroke-width="1"/></pattern></defs>
+<rect width="1080" height="244" rx="14" fill="#102633"/><rect x="590" y="12" width="470" height="220" fill="url(#grid)"/>
+<g font-family="Georgia,serif" fill="#faf6eb"><text x="44" y="107" font-size="78">Yash Fand</text></g>
+<path d="M48 138h76" stroke="#ecb76f" stroke-width="4"/>
+<text x="45" y="189" font-family="Arial,sans-serif" font-size="31" fill="#d0e1e6">Industrial &amp; Logistics Engineer</text>
+<g fill="none" stroke="#c2d8dd" stroke-width="3" stroke-linejoin="round">
+<path d="M616 164V56h100v108m-100-14h100m-100-45h100m-100-46h100"/>
+<rect x="624" y="66" width="38" height="32" fill="#284858"/><path d="M637 74h12"/><rect x="670" y="66" width="38" height="32" fill="#284858"/><path d="M683 74h12"/><rect x="624" y="111" width="38" height="32" fill="#284858"/><path d="M637 119h12"/><rect x="670" y="111" width="38" height="32" fill="#284858"/><path d="M683 119h12"/>
+<path d="M788 71h13v72h81m-81-38h76V72h-76m76 33v38"/><circle cx="814" cy="155" r="8"/><circle cx="867" cy="155" r="8"/>
+<path d="M947 164v-48h93v48m-93-34h93m-86-14V60h78v56m-78-38h78"/><rect x="977" y="93" width="33" height="23"/>
+<path d="M731 112h44l-9-9m9 9-9 9m124-9h44l-9-9m9 9-9 9" stroke="#ecb76f"/>
+</g><g font-family="monospace" font-size="16" letter-spacing="2" text-anchor="middle" fill="#ecb76f"><text x="666" y="200">STORAGE</text><text x="837" y="200">KITTING</text><text x="993" y="200">ASSEMBLY</text></g></svg>
